@@ -17,6 +17,8 @@ type ContactInlineFieldProps = {
   errorText?: string;
   sendingText?: string;
   sendErrorText?: string;
+  contactEmail?: string;
+  contactLocation?: string;
   onSubmit?: (data: { name: string; email: string; company: string }) => void;
   ariaLabel?: string;
   className?: string;
@@ -33,6 +35,8 @@ const ContactInlineField = ({
   errorText = "Please fill in all required fields so we can reply.",
   sendingText = "Sending...",
   sendErrorText = "Not sent, please try again",
+  contactEmail = "create@studioorbit.net",
+  contactLocation = "Dallas, Texas",
   onSubmit,
   ariaLabel,
   className,
@@ -58,15 +62,44 @@ const ContactInlineField = ({
 
   return (
     <section id="contact" data-drift="hero" aria-label={ariaLabel ?? title} className={cn("relative py-[var(--section-space)]", className)}>
-      <div className="mx-auto flex w-[var(--container)] flex-col items-center gap-9 border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-[1.375rem] text-center backdrop-blur-[14px] lg:p-8">
+      <div className="mx-auto flex w-[var(--container)] flex-col items-center gap-9 border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-[1.375rem] text-center backdrop-blur-[14px] lg:p-8 rounded-[var(--radius-card)]">
         <BlurReveal as="h2" className="max-w-[14ch] text-balance text-[length:var(--text-h2)] lg:text-[length:var(--text-h1)]">
           {title}
         </BlurReveal>
+
+        <BlurReveal
+          delay={0.05}
+          className="flex w-full max-w-[35rem] flex-col gap-4 text-left border border-border bg-[color-mix(in_srgb,var(--foreground)_3%,transparent)] p-6 lg:p-8 rounded-[var(--radius-card)]"
+        >
+          <h3 className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
+            Contact Information
+          </h3>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground block mb-1">
+                Location
+              </span>
+              <p className="text-[length:var(--text-body)] text-foreground">{contactLocation}</p>
+            </div>
+            <div>
+              <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground block mb-1">
+                Email
+              </span>
+              <a
+                href={`mailto:${contactEmail}`}
+                className="text-[length:var(--text-body)] text-foreground hover:text-accent hover:underline transition-colors duration-[var(--dur-fast)] break-all inline-block"
+              >
+                {contactEmail}
+              </a>
+            </div>
+          </div>
+        </BlurReveal>
+
         <BlurReveal
           as="form"
           delay={0.1}
           onSubmit={submit}
-          className="flex w-full max-w-[35rem] flex-col gap-5 text-left border border-border bg-[color-mix(in_srgb,var(--foreground)_3%,transparent)] p-6 lg:p-8"
+          className="flex w-full max-w-[35rem] flex-col gap-5 text-left border border-border bg-[color-mix(in_srgb,var(--foreground)_3%,transparent)] p-6 lg:p-8 rounded-[var(--radius-card)]"
         >
           {form.honeypot}
           <div className="flex flex-col gap-4 sm:flex-row">

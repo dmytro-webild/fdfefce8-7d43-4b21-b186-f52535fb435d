@@ -78,6 +78,10 @@ export default function Layout() {
               title: "Connect",
               links: [
                 {
+                  text: "create@studioorbit.net",
+                  href: "mailto:create@studioorbit.net"
+                },
+                {
                   text: "LinkedIn",
                   href: "https://linkedin.com"
                 },
