@@ -15,6 +15,9 @@ type ContactInlineFieldProps = {
   errorText?: string;
   sendingText?: string;
   sendErrorText?: string;
+  companyDescriptionTitle?: string;
+  companyDescription?: string;
+  companyHighlights?: string[];
   onSubmit?: (data: { name: string; email: string }) => void;
   ariaLabel?: string;
   className?: string;
@@ -29,6 +32,9 @@ const ContactInlineField = ({
   errorText = "Add an email address so we can reply.",
   sendingText = "Sending...",
   sendErrorText = "Not sent, please try again",
+  companyDescriptionTitle = "About Orbit Studio",
+  companyDescription = "Orbit Studio is a Dallas-based web design and development agency. We craft high-performance digital experiences, custom web applications, and modern interactive sites built to launch your brand forward.",
+  companyHighlights = ["Dallas, TX", "Web Design & Dev", "Custom Code"],
   onSubmit,
   ariaLabel,
   className,
@@ -59,6 +65,40 @@ const ContactInlineField = ({
           </button>
         </BlurReveal>
         <p role="status" className="min-h-5 text-[length:var(--text-small)] text-accent">{invalid ? errorText : form.sent ? successText : form.failed ? sendErrorText : ""}</p>
+
+        {(companyDescriptionTitle || companyDescription) && (
+          <BlurReveal delay={0.2} className="w-full max-w-[35rem] rounded-[var(--radius-card)] border border-border bg-[color-mix(in_srgb,var(--foreground)_3%,transparent)] p-6 text-left lg:p-7">
+            <div className="flex flex-col gap-3">
+              {companyDescriptionTitle && (
+                <div className="flex items-center justify-between border-b border-border pb-3">
+                  <h3 className="font-[family-name:var(--font-heading)] text-[length:var(--text-h3)] text-foreground">
+                    {companyDescriptionTitle}
+                  </h3>
+                  <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[0.05em] text-accent">
+                    Agency Brief
+                  </span>
+                </div>
+              )}
+              {companyDescription && (
+                <p className="text-[length:var(--text-body)] text-muted-foreground leading-relaxed">
+                  {companyDescription}
+                </p>
+              )}
+              {companyHighlights && companyHighlights.length > 0 && (
+                <div className="mt-1 flex flex-wrap gap-2 pt-3 border-t border-border/60">
+                  {companyHighlights.map((highlight) => (
+                    <span
+                      key={highlight}
+                      className="border border-border/80 bg-[color-mix(in_srgb,var(--foreground)_5%,transparent)] px-3 py-1 font-mono text-[length:var(--text-label)] uppercase tracking-[0.05em] text-foreground"
+                    >
+                      {highlight}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+          </BlurReveal>
+        )}
       </div>
     </section>
   );

@@ -66,6 +66,9 @@ export default function HomePage() {
           errorText="Please enter a valid work email so we can reply."
           sendingText="Sending..."
           sendErrorText="Something went wrong. Please try again."
+          companyDescriptionTitle="About Orbit Studio"
+          companyDescription="Orbit Studio is a Dallas-based web design and engineering studio. We specialize in custom web applications, high-performance UI/UX design, and interactive web experiences built to launch ambitious brands."
+          companyHighlights={["Dallas, Texas", "Web Design & Dev", "Custom Interactive Sites"]}
         />
       </div>
     </>
