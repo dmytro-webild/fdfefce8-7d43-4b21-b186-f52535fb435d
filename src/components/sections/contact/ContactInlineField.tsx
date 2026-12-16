@@ -10,15 +10,14 @@ type ContactInlineFieldProps = {
   title?: string;
   namePlaceholder?: string;
   emailPlaceholder?: string;
+  companyPlaceholder?: string;
+  companyLabel?: string;
   buttonText?: string;
   successText?: string;
   errorText?: string;
   sendingText?: string;
   sendErrorText?: string;
-  companyDescriptionTitle?: string;
-  companyDescription?: string;
-  companyHighlights?: string[];
-  onSubmit?: (data: { name: string; email: string }) => void;
+  onSubmit?: (data: { name: string; email: string; company: string }) => void;
   ariaLabel?: string;
   className?: string;
 };
@@ -27,24 +26,31 @@ const ContactInlineField = ({
   title = "Let's talk.",
   namePlaceholder = "Name",
   emailPlaceholder = "Email",
+  companyPlaceholder = "Briefly describe your business, what you do, and what you're looking for in a website.",
+  companyLabel = "Tell us about your company",
   buttonText = "Contact us",
   successText = "Thanks, we will write back within a day.",
-  errorText = "Add an email address so we can reply.",
+  errorText = "Please fill in all required fields so we can reply.",
   sendingText = "Sending...",
   sendErrorText = "Not sent, please try again",
-  companyDescriptionTitle = "About Orbit Studio",
-  companyDescription = "Orbit Studio is a Dallas-based web design and development agency. We craft high-performance digital experiences, custom web applications, and modern interactive sites built to launch your brand forward.",
-  companyHighlights = ["Dallas, TX", "Web Design & Dev", "Custom Code"],
   onSubmit,
   ariaLabel,
   className,
 }: ContactInlineFieldProps) => {
   const [invalid, setInvalid] = useState(false);
-  const form = useSiteForm((fields) => onSubmit?.({ name: (fields.name ?? "").trim(), email: (fields.email ?? "").trim() }));
+  const form = useSiteForm((fields) =>
+    onSubmit?.({
+      name: (fields.name ?? "").trim(),
+      email: (fields.email ?? "").trim(),
+      company: (fields.company ?? "").trim(),
+    })
+  );
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
-    const email = String(new FormData(event.currentTarget).get("email") ?? "").trim();
-    const ok = /.+@.+\..+/.test(email);
+    const formData = new FormData(event.currentTarget);
+    const email = String(formData.get("email") ?? "").trim();
+    const company = String(formData.get("company") ?? "").trim();
+    const ok = /.+@.+\..+/.test(email) && company.length > 0;
     setInvalid(!ok);
     if (ok) form.onSubmit(event);
     else event.preventDefault();
@@ -53,52 +59,67 @@ const ContactInlineField = ({
   return (
     <section id="contact" data-drift="hero" aria-label={ariaLabel ?? title} className={cn("relative py-[var(--section-space)]", className)}>
       <div className="mx-auto flex w-[var(--container)] flex-col items-center gap-9 border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-[1.375rem] text-center backdrop-blur-[14px] lg:p-8">
-        <BlurReveal as="h2" className="max-w-[14ch] text-balance text-[length:var(--text-display)]">
+        <BlurReveal as="h2" className="max-w-[14ch] text-balance text-[length:var(--text-h2)] lg:text-[length:var(--text-h1)]">
           {title}
         </BlurReveal>
-        <BlurReveal as="form" delay={0.1} onSubmit={submit} className="flex w-full max-w-[35rem] flex-col border border-border bg-[color-mix(in_srgb,var(--foreground)_3%,transparent)] lg:flex-row">
+        <BlurReveal
+          as="form"
+          delay={0.1}
+          onSubmit={submit}
+          className="flex w-full max-w-[35rem] flex-col gap-5 text-left border border-border bg-[color-mix(in_srgb,var(--foreground)_3%,transparent)] p-6 lg:p-8"
+        >
           {form.honeypot}
-          <input name="name" placeholder={namePlaceholder} aria-label={namePlaceholder} autoComplete="name" className="h-[3.25rem] min-w-0 shrink-0 lg:flex-1 border-b border-border bg-transparent px-[1.125rem] text-[length:var(--text-body)] placeholder:text-muted-foreground focus:bg-[color-mix(in_srgb,var(--foreground)_5%,transparent)] focus:outline-none lg:border-r lg:border-b-0" />
-          <input name="email" type="email" placeholder={emailPlaceholder} aria-label={emailPlaceholder} autoComplete="email" className="h-[3.25rem] min-w-0 shrink-0 lg:flex-1 border-b border-border bg-transparent px-[1.125rem] text-[length:var(--text-body)] placeholder:text-muted-foreground focus:bg-[color-mix(in_srgb,var(--foreground)_5%,transparent)] focus:outline-none lg:border-r lg:border-b-0" />
-          <button type="submit" disabled={form.sent || form.sending} className="btn-primary min-h-[3.25rem]">
-            {form.sending ? sendingText : buttonText}
+          <div className="flex flex-col gap-4 sm:flex-row">
+            <div className="flex flex-1 flex-col gap-2">
+              <label htmlFor="contact-name" className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
+                Name
+              </label>
+              <input
+                id="contact-name"
+                name="name"
+                placeholder={namePlaceholder}
+                aria-label={namePlaceholder}
+                autoComplete="name"
+                className="h-[3.25rem] w-full border border-border bg-[color-mix(in_srgb,var(--foreground)_3%,transparent)] px-[1.125rem] text-[length:var(--text-body)] text-foreground placeholder:text-muted-foreground focus:bg-[color-mix(in_srgb,var(--foreground)_5%,transparent)] focus:border-accent focus:outline-none transition-colors duration-[var(--dur-fast)]"
+              />
+            </div>
+            <div className="flex flex-1 flex-col gap-2">
+              <label htmlFor="contact-email" className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
+                Email
+              </label>
+              <input
+                id="contact-email"
+                name="email"
+                type="email"
+                required
+                placeholder={emailPlaceholder}
+                aria-label={emailPlaceholder}
+                autoComplete="email"
+                className="h-[3.25rem] w-full border border-border bg-[color-mix(in_srgb,var(--foreground)_3%,transparent)] px-[1.125rem] text-[length:var(--text-body)] text-foreground placeholder:text-muted-foreground focus:bg-[color-mix(in_srgb,var(--foreground)_5%,transparent)] focus:border-accent focus:outline-none transition-colors duration-[var(--dur-fast)]"
+              />
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-2">
+            <label htmlFor="contact-company" className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
+              {companyLabel}
+            </label>
+            <textarea
+              id="contact-company"
+              name="company"
+              required
+              rows={4}
+              placeholder={companyPlaceholder}
+              aria-label={companyLabel}
+              className="w-full min-h-[6.5rem] resize-y border border-border bg-[color-mix(in_srgb,var(--foreground)_3%,transparent)] p-[1.125rem] text-[length:var(--text-body)] text-foreground placeholder:text-muted-foreground focus:bg-[color-mix(in_srgb,var(--foreground)_5%,transparent)] focus:border-accent focus:outline-none transition-colors duration-[var(--dur-fast)]"
+            />
+          </div>
+
+          <button type="submit" disabled={form.sent || form.sending} className="btn-primary min-h-[3.25rem] w-full mt-2 cursor-pointer">
+            <p className="btn-label">{form.sending ? sendingText : buttonText}</p>
           </button>
         </BlurReveal>
-        <p role="status" className="min-h-5 text-[length:var(--text-small)] text-accent">{invalid ? errorText : form.sent ? successText : form.failed ? sendErrorText : ""}</p>
-
-        {(companyDescriptionTitle || companyDescription) && (
-          <BlurReveal delay={0.2} className="w-full max-w-[35rem] rounded-[var(--radius-card)] border border-border bg-[color-mix(in_srgb,var(--foreground)_3%,transparent)] p-6 text-left lg:p-7">
-            <div className="flex flex-col gap-3">
-              {companyDescriptionTitle && (
-                <div className="flex items-center justify-between border-b border-border pb-3">
-                  <h3 className="font-[family-name:var(--font-heading)] text-[length:var(--text-h3)] text-foreground">
-                    {companyDescriptionTitle}
-                  </h3>
-                  <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[0.05em] text-accent">
-                    Agency Brief
-                  </span>
-                </div>
-              )}
-              {companyDescription && (
-                <p className="text-[length:var(--text-body)] text-muted-foreground leading-relaxed">
-                  {companyDescription}
-                </p>
-              )}
-              {companyHighlights && companyHighlights.length > 0 && (
-                <div className="mt-1 flex flex-wrap gap-2 pt-3 border-t border-border/60">
-                  {companyHighlights.map((highlight) => (
-                    <span
-                      key={highlight}
-                      className="border border-border/80 bg-[color-mix(in_srgb,var(--foreground)_5%,transparent)] px-3 py-1 font-mono text-[length:var(--text-label)] uppercase tracking-[0.05em] text-foreground"
-                    >
-                      {highlight}
-                    </span>
-                  ))}
-                </div>
-              )}
-            </div>
-          </BlurReveal>
-        )}
+        <p role="status" className="min-h-5 text-[length:var(--text-small)] text-accent text-center">{invalid ? errorText : form.sent ? successText : form.failed ? sendErrorText : ""}</p>
       </div>
     </section>
   );
