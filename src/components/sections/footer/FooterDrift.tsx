@@ -12,7 +12,7 @@ export default function FooterDrift({
   columns = [
     { title: "Engine", links: [{ text: "Overview", href: "#" }, { text: "Shapes", href: "#" }, { text: "Pointer field", href: "#" }, { text: "Performance", href: "#" }] },
     { title: "Studio", links: [{ text: "Work", href: "#" }, { text: "Team", href: "#" }, { text: "Journal", href: "#" }] },
-    { title: "Connect", links: [{ text: "Instagram", href: "#" }, { text: "LinkedIn", href: "#" }, { text: "Dribbble", href: "#" }] },
+    { title: "Connect", links: [{ text: "create@studioorbit.net", href: "mailto:create@studioorbit.net" }, { text: "Instagram", href: "#" }, { text: "LinkedIn", href: "#" }, { text: "Dribbble", href: "#" }] },
   ],
   copyright = "© 2026 Drift Studio",
   className,
@@ -41,7 +41,7 @@ export default function FooterDrift({
             <ul className="grid gap-2.5 text-[length:var(--text-small)] text-muted-foreground">
               {col.links.map((link) => (
                 <li key={link.text}>
-                  <a href={link.href} className="transition-colors duration-300 hover:text-foreground">
+                  <a href={link.href} className="transition-colors duration-300 hover:text-foreground hover:underline break-all">
                     {link.text}
                   </a>
                 </li>
